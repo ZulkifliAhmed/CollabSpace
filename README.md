@@ -1,33 +1,118 @@
-# CollabSpace
+# CollabSpace – Team Collaboration Dashboard
 
-React + Vite front-end demo for a collaboration workspace.
+CollabSpace is a modern team collaboration platform designed to help teams manage projects, tasks, meetings, communication, and productivity in one place. It features a clean dashboard, interactive UI, and responsive design for a smooth user experience.
 
-## Setup
+## 🌐 Live Demo
+
+[https://collabspace-pied.vercel.app/](https://collabspace-pied.vercel.app/)
+
+## 📸 Overview
+
+CollabSpace provides a centralized workspace where team members can organize their work, track progress, manage projects, and collaborate efficiently.
+
+## ✨ Features
+
+- **Dashboard** – Overview of projects, tasks, productivity, and recent activity.
+- **Projects Management** – Browse projects, view project details, and track progress.
+- **Task Management** – Organize tasks and monitor their statuses.
+- **Meetings** – Meeting management and join-meeting interface.
+- **Team Chat** – Dedicated team communication interface.
+- **Reports** – Productivity and project reporting pages.
+- **AI Assistant UI** – AI-powered assistant interface.
+- **User Profile** – Profile overview, tasks, files, and settings.
+- **Authentication UI** – Sign in, sign up, and demo authentication.
+- **Search** – Search functionality within the application.
+- **Responsive Design** – Adapted for desktop, tablet, and mobile screens.
+
+## 🛠️ Tech Stack
+
+- React
+- JavaScript
+- Vite
+- React Router DOM
+- CSS
+- Lucide React
+- LocalStorage
+- SessionStorage
+
+## 📂 Main Pages
+
+- Dashboard
+- Projects
+- Project Details
+- Tasks
+- Chats
+- Meetings
+- Join Meeting
+- Reports
+- Profile
+- AI Assistant
+- Sign In / Sign Up
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ZulkifliAhmed/CollabSpace.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd CollabSpace
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
+```
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
 
-Build the production bundle:
+### 5. Build for production
 
 ```bash
 npm run build
 ```
 
-## Data
+## 📁 Project Structure
 
-- Extracted Postman request examples are stored in `src/data/postmanExamples/`.
-- Existing Project, Task, Team, Meeting, Profile, File, Authentication, Chat, and AI UI uses selected payloads from the examples.
-- Postman Project, Task, Team, and Meeting examples are mapped into existing seed lists; a one-time localStorage migration appends them without overwriting saved records.
-- Dashboard and Project overview charts use saved tasks/projects and date fields where available. Date-based charts only include records that have due dates.
-- Existing UI seed records remain demo content. File entries marked as metadata do not include original file bytes and cannot be downloaded.
-- Tasks, projects, meetings, profile settings, chats, reports, and uploaded files are stored locally in browser `localStorage`.
+```text
+CollabSpace/
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   │   ├── chats/
+│   │   ├── dashboard/
+│   │   ├── meetings/
+│   │   ├── profile/
+│   │   ├── projects/
+│   │   ├── reports/
+│   │   └── tasks/
+│   ├── data/
+│   ├── App.jsx
+│   └── main.jsx
+├── package.json
+└── vite.config.js
+```
 
-## Demo limitations
+## 📌 Project Status
 
-- Authentication is a local demo session. Postman sample login accounts are accepted by the demo login.
-- CollabSpace AI does not call a real AI service.
-- Meeting links open the supplied external link if present; no in-app video service is connected.
-- Reports are calculated from local data and date fields; no backend report service is connected.
-- There is no server-side sync, backend, or database.
+CollabSpace is a front-end project with interactive interfaces and demo data. Authentication, project data, and other functionalities currently use local/demo data and browser storage where applicable. Backend and real-time integrations are not fully connected.
+
+## 👨‍💻 Author
+
+**Zulkifli Ahmed**
+
+GitHub: [ZulkifliAhmed](https://github.com/ZulkifliAhmed)
+
+---
+
+⭐ If you like this project, feel free to star the repository.
