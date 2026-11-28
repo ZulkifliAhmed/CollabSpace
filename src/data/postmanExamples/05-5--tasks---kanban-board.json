@@ -1,0 +1,51 @@
+{
+  "folder": "5. Tasks & Kanban Board",
+  "requests": [
+    {
+      "name": "Create Task",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/tasks",
+      "request_example": {
+        "name": "Implement WebSocket Event Broadcasting",
+        "description": "Configure Reverb/Pusher channels for instant notification and real-time chat.",
+        "project_id": 1,
+        "team_id": 1,
+        "assigned_to": 4,
+        "priority": "High",
+        "status": "Pending",
+        "due_date": "2026-10-25"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Update Task",
+      "method": "PUT",
+      "url": "{{base_url}}/api/v1/tasks/1",
+      "request_example": {
+        "name": "Implement WebSocket Event Broadcasting (Updated)",
+        "priority": "Critical",
+        "status": "In Progress"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Update Task Status (Kanban Drag & Drop)",
+      "method": "PATCH",
+      "url": "{{base_url}}/api/v1/tasks/1/status",
+      "request_example": {
+        "status": "Completed"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Assign Task",
+      "method": "PATCH",
+      "url": "{{base_url}}/api/v1/tasks/1/assign",
+      "request_example": {
+        "assigned_to": 3,
+        "team_id": 2
+      },
+      "saved_responses": []
+    }
+  ]
+}

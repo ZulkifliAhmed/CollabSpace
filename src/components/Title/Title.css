@@ -1,0 +1,21 @@
+/* Component CSS extracted for reference; original global stylesheet remains to preserve cascade. */
+.page-title {
+display:flex;align-items:center;justify-content:space-between;margin-bottom:25px
+}
+.page-title h1 {
+font-size:22px;letter-spacing:-.6px;margin:0 0 7px;font-weight:700
+}
+.page-title p,.muted {
+color:#8a94a6;font-size:11px;margin:0;line-height:1.7
+}
+.eyebrow {
+font-size:10px;color:#2864ee;font-weight:600;margin-bottom:7px
+}
+@media(max-width:700px) {
+.page-title {
+align-items:flex-start;gap:10px
+}
+.page-title h1 {
+font-size:19px
+}
+}

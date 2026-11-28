@@ -1,0 +1,17 @@
+/* Component CSS extracted for reference; original global stylesheet remains to preserve cascade. */
+.card {
+background:#fff;border:1px solid #edf0f4;border-radius:8px;padding:17px;min-width:0
+}
+.card h3 {
+font-size:12px;margin:0 0 14px;font-weight:650
+}
+@media(max-width:700px) {
+.card {
+overflow-x:auto
+}
+}
+
+/* Legacy styles relocated from styles.css */
+.card{background:#fff;border:1px solid #edf0f4;border-radius:8px;padding:17px;min-width:0}
+.card h3{font-size:12px;margin:0 0 14px;font-weight:650}
+@media(max-width:700px){.card{overflow-x:auto}}

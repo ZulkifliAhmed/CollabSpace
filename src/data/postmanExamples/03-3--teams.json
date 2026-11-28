@@ -1,0 +1,166 @@
+{
+  "folder": "3. Teams",
+  "requests": [
+    {
+      "name": "List Team Roles",
+      "method": "GET",
+      "url": "{{base_url}}/api/v1/team-roles",
+      "request_example": null,
+      "saved_responses": [
+        {
+          "name": "200 - Allowed team roles",
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "success": true,
+            "message": "Team roles retrieved successfully.",
+            "data": {
+              "roles": [
+                {
+                  "value": "Team Lead",
+                  "is_leader": true
+                },
+                {
+                  "value": "Tech Lead",
+                  "is_leader": true
+                },
+                {
+                  "value": "Product Owner",
+                  "is_leader": false
+                },
+                {
+                  "value": "Scrum Master",
+                  "is_leader": false
+                },
+                {
+                  "value": "Backend Developer",
+                  "is_leader": false
+                },
+                {
+                  "value": "Frontend Developer",
+                  "is_leader": false
+                },
+                {
+                  "value": "Mobile Developer",
+                  "is_leader": false
+                },
+                {
+                  "value": "Full-Stack Developer",
+                  "is_leader": false
+                },
+                {
+                  "value": "UI/UX Designer",
+                  "is_leader": false
+                },
+                {
+                  "value": "QA Engineer",
+                  "is_leader": false
+                },
+                {
+                  "value": "DevOps Engineer",
+                  "is_leader": false
+                },
+                {
+                  "value": "Data Engineer",
+                  "is_leader": false
+                },
+                {
+                  "value": "AI/ML Engineer",
+                  "is_leader": false
+                },
+                {
+                  "value": "Security Engineer",
+                  "is_leader": false
+                },
+                {
+                  "value": "Business Analyst",
+                  "is_leader": false
+                },
+                {
+                  "value": "Support Engineer",
+                  "is_leader": false
+                },
+                {
+                  "value": "Mentor",
+                  "is_leader": false
+                },
+                {
+                  "value": "Intern",
+                  "is_leader": false
+                },
+                {
+                  "value": "Member",
+                  "is_leader": false
+                }
+              ],
+              "default": "Member"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Team",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/teams",
+      "request_example": {
+        "name": "Mobile Dev Team",
+        "description": "Dedicated team for iOS and Android native apps.",
+        "members": [
+          {
+            "user_id": 3,
+            "role_in_team": "Tech Lead"
+          },
+          {
+            "user_id": 10,
+            "role_in_team": "Mobile Developer"
+          }
+        ]
+      },
+      "saved_responses": [
+        {
+          "name": "422 - role_in_team not in the allowed list",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "body": {
+            "success": false,
+            "message": "The selected role_in_team is invalid. Allowed values: Team Lead, Tech Lead, Product Owner, Scrum Master, Backend Developer, Frontend Developer, Mobile Developer, Full-Stack Developer, UI/UX Designer, QA Engineer, DevOps Engineer, Data Engineer, AI/ML Engineer, Security Engineer, Business Analyst, Support Engineer, Mentor, Intern, Member. See GET /api/v1/team-roles.",
+            "errors": {
+              "members.0.role_in_team": [
+                "The selected role_in_team is invalid. Allowed values: Team Lead, Tech Lead, Product Owner, Scrum Master, Backend Developer, Frontend Developer, Mobile Developer, Full-Stack Developer, UI/UX Designer, QA Engineer, DevOps Engineer, Data Engineer, AI/ML Engineer, Security Engineer, Business Analyst, Support Engineer, Mentor, Intern, Member. See GET /api/v1/team-roles."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Team",
+      "method": "PUT",
+      "url": "{{base_url}}/api/v1/teams/1",
+      "request_example": {
+        "name": "Core Backend & Platform Team",
+        "description": "High-performance microservices, API architecture, and database scaling."
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Assign Members to Team",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/teams/1/members",
+      "request_example": {
+        "members": [
+          {
+            "user_id": 4,
+            "role_in_team": "Backend Developer"
+          },
+          {
+            "user_id": 6,
+            "role_in_team": "QA Engineer"
+          }
+        ]
+      },
+      "saved_responses": []
+    }
+  ]
+}

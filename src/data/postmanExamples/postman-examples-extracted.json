@@ -1,0 +1,751 @@
+{
+  "source_collection": "CollabSpace AI - API Collection",
+  "description": "Extracted sample request payloads and saved response examples from the Postman collection. These are examples, not a full populated database.",
+  "folders": [
+    {
+      "folder": "1. Authentication",
+      "requests": [
+        {
+          "name": "Register",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/register",
+          "request_example": {
+            "name": "Ahmed Hassan",
+            "email": "ahmed@example.com",
+            "password": "password123",
+            "password_confirmation": "password123"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Login (Admin)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/login",
+          "request_example": {
+            "email": "admin@collabspace.ai",
+            "password": "password123",
+            "remember": true
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Login (Project Manager)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/login",
+          "request_example": {
+            "email": "pm@collabspace.ai",
+            "password": "password123"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Login (Team Member)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/login",
+          "request_example": {
+            "email": "abanoubtalaat555@gmail.com",
+            "password": "NewPassword123"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Forgot Password",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/forgot-password",
+          "request_example": {
+            "email": "abanoubtalaat555@gmail.com"
+          },
+          "saved_responses": [
+            {
+              "name": "200 - Code sent (same response for unknown emails)",
+              "status": "OK",
+              "code": 200,
+              "body": {
+                "success": true,
+                "message": "If an account exists for this email, a password reset code has been sent.",
+                "data": {
+                  "expires_in_minutes": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify Reset OTP",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/verify-reset-otp",
+          "request_example": {
+            "email": "abanoubtalaat555@gmail.com",
+            "otp": "1234"
+          },
+          "saved_responses": [
+            {
+              "name": "200 - Valid code",
+              "status": "OK",
+              "code": 200,
+              "body": {
+                "success": true,
+                "message": "The code is valid.",
+                "data": null
+              }
+            },
+            {
+              "name": "422 - Invalid / expired code",
+              "status": "Unprocessable Content",
+              "code": 422,
+              "body": {
+                "success": false,
+                "message": "The code is invalid or has expired. Please request a new one.",
+                "errors": {
+                  "otp": [
+                    "The code is invalid or has expired. Please request a new one."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset Password",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/reset-password",
+          "request_example": {
+            "email": "abanoubtalaat555@gmail.com",
+            "otp": "1234",
+            "password": "NewPassword123",
+            "password_confirmation": "NewPassword123"
+          },
+          "saved_responses": [
+            {
+              "name": "200 - Password changed",
+              "status": "OK",
+              "code": 200,
+              "body": {
+                "success": true,
+                "message": "Password has been reset successfully. Please log in with your new password.",
+                "data": null
+              }
+            },
+            {
+              "name": "422 - Invalid / expired code",
+              "status": "Unprocessable Content",
+              "code": 422,
+              "body": {
+                "success": false,
+                "message": "The code is invalid or has expired. Please request a new one.",
+                "errors": {
+                  "otp": [
+                    "The code is invalid or has expired. Please request a new one."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Social Auth Callback (Google Mock/Token)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/social/google/callback",
+          "request_example": {
+            "token": "sample_google_access_token_here"
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "2. Profile",
+      "requests": [
+        {
+          "name": "Update Profile with Avatar (form-data)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/auth/profile",
+          "request_example": {
+            "form_data_example": [
+              {
+                "description": "jpg/jpeg/png/webp, max 2 MB",
+                "key": "avatar",
+                "type": "file",
+                "value": null
+              },
+              {
+                "key": "job_title",
+                "type": "text",
+                "value": "Lead Solutions Architect"
+              },
+              {
+                "key": "years_of_experience",
+                "type": "text",
+                "value": "6"
+              },
+              {
+                "key": "phone",
+                "type": "text",
+                "value": "+201099887766"
+              },
+              {
+                "key": "name",
+                "type": "text",
+                "value": "Tarek Mansour",
+                "disabled": true
+              }
+            ]
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Change Password",
+          "method": "PUT",
+          "url": "{{base_url}}/api/v1/auth/password",
+          "request_example": {
+            "current_password": "password123",
+            "password": "newpassword123",
+            "password_confirmation": "newpassword123"
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "3. Teams",
+      "requests": [
+        {
+          "name": "List Team Roles",
+          "method": "GET",
+          "url": "{{base_url}}/api/v1/team-roles",
+          "request_example": null,
+          "saved_responses": [
+            {
+              "name": "200 - Allowed team roles",
+              "status": "OK",
+              "code": 200,
+              "body": {
+                "success": true,
+                "message": "Team roles retrieved successfully.",
+                "data": {
+                  "roles": [
+                    {
+                      "value": "Team Lead",
+                      "is_leader": true
+                    },
+                    {
+                      "value": "Tech Lead",
+                      "is_leader": true
+                    },
+                    {
+                      "value": "Product Owner",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Scrum Master",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Backend Developer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Frontend Developer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Mobile Developer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Full-Stack Developer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "UI/UX Designer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "QA Engineer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "DevOps Engineer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Data Engineer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "AI/ML Engineer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Security Engineer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Business Analyst",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Support Engineer",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Mentor",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Intern",
+                      "is_leader": false
+                    },
+                    {
+                      "value": "Member",
+                      "is_leader": false
+                    }
+                  ],
+                  "default": "Member"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Team",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/teams",
+          "request_example": {
+            "name": "Mobile Dev Team",
+            "description": "Dedicated team for iOS and Android native apps.",
+            "members": [
+              {
+                "user_id": 3,
+                "role_in_team": "Tech Lead"
+              },
+              {
+                "user_id": 10,
+                "role_in_team": "Mobile Developer"
+              }
+            ]
+          },
+          "saved_responses": [
+            {
+              "name": "422 - role_in_team not in the allowed list",
+              "status": "Unprocessable Content",
+              "code": 422,
+              "body": {
+                "success": false,
+                "message": "The selected role_in_team is invalid. Allowed values: Team Lead, Tech Lead, Product Owner, Scrum Master, Backend Developer, Frontend Developer, Mobile Developer, Full-Stack Developer, UI/UX Designer, QA Engineer, DevOps Engineer, Data Engineer, AI/ML Engineer, Security Engineer, Business Analyst, Support Engineer, Mentor, Intern, Member. See GET /api/v1/team-roles.",
+                "errors": {
+                  "members.0.role_in_team": [
+                    "The selected role_in_team is invalid. Allowed values: Team Lead, Tech Lead, Product Owner, Scrum Master, Backend Developer, Frontend Developer, Mobile Developer, Full-Stack Developer, UI/UX Designer, QA Engineer, DevOps Engineer, Data Engineer, AI/ML Engineer, Security Engineer, Business Analyst, Support Engineer, Mentor, Intern, Member. See GET /api/v1/team-roles."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Team",
+          "method": "PUT",
+          "url": "{{base_url}}/api/v1/teams/1",
+          "request_example": {
+            "name": "Core Backend & Platform Team",
+            "description": "High-performance microservices, API architecture, and database scaling."
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Assign Members to Team",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/teams/1/members",
+          "request_example": {
+            "members": [
+              {
+                "user_id": 4,
+                "role_in_team": "Backend Developer"
+              },
+              {
+                "user_id": 6,
+                "role_in_team": "QA Engineer"
+              }
+            ]
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "4. Projects",
+      "requests": [
+        {
+          "name": "Create Project",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/projects",
+          "request_example": {
+            "name": "Alpha AI Platform",
+            "description": "Comprehensive AI-powered collaboration and productivity tool.",
+            "start_date": "2026-10-15",
+            "deadline": "2026-12-31",
+            "priority": "Critical",
+            "status": "In Progress",
+            "teams": [
+              1,
+              2
+            ],
+            "members": [
+              {
+                "user_id": 3,
+                "role": "Technical Lead"
+              }
+            ]
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Update Project",
+          "method": "PUT",
+          "url": "{{base_url}}/api/v1/projects/1",
+          "request_example": {
+            "name": "Alpha AI Platform v2",
+            "priority": "High",
+            "status": "In Progress"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Assign Teams to Project",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/projects/1/teams",
+          "request_example": {
+            "team_ids": [
+              1,
+              2,
+              3
+            ]
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "5. Tasks & Kanban Board",
+      "requests": [
+        {
+          "name": "Create Task",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/tasks",
+          "request_example": {
+            "name": "Implement WebSocket Event Broadcasting",
+            "description": "Configure Reverb/Pusher channels for instant notification and real-time chat.",
+            "project_id": 1,
+            "team_id": 1,
+            "assigned_to": 4,
+            "priority": "High",
+            "status": "Pending",
+            "due_date": "2026-10-25"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Update Task",
+          "method": "PUT",
+          "url": "{{base_url}}/api/v1/tasks/1",
+          "request_example": {
+            "name": "Implement WebSocket Event Broadcasting (Updated)",
+            "priority": "Critical",
+            "status": "In Progress"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Update Task Status (Kanban Drag & Drop)",
+          "method": "PATCH",
+          "url": "{{base_url}}/api/v1/tasks/1/status",
+          "request_example": {
+            "status": "Completed"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Assign Task",
+          "method": "PATCH",
+          "url": "{{base_url}}/api/v1/tasks/1/assign",
+          "request_example": {
+            "assigned_to": 3,
+            "team_id": 2
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "6. Meetings & AI Summaries",
+      "requests": [
+        {
+          "name": "Schedule Meeting",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/meetings",
+          "request_example": {
+            "title": "Sprint 3 Review & AI Architecture",
+            "description": "Review deliverable velocity, WebSocket integration, and database indexing benchmarks.",
+            "meeting_date": "2026-10-22",
+            "start_time": "14:00:00",
+            "end_time": "15:30:00",
+            "meeting_link": "https://meet.google.com/xyz-collab-ai",
+            "project_id": 1,
+            "participants": [
+              2,
+              3,
+              4
+            ]
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Update Meeting / Reschedule",
+          "method": "PUT",
+          "url": "{{base_url}}/api/v1/meetings/1",
+          "request_example": {
+            "title": "Sprint 3 Review (Rescheduled)",
+            "meeting_date": "2026-10-23",
+            "start_time": "15:00:00",
+            "end_time": "16:30:00",
+            "meeting_link": "https://meet.google.com/xyz-collab-new"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Mark Attendance",
+          "method": "PATCH",
+          "url": "{{base_url}}/api/v1/meetings/1/attendance",
+          "request_example": {
+            "attendance": [
+              {
+                "user_id": 2,
+                "attended": true
+              },
+              {
+                "user_id": 3,
+                "attended": true
+              },
+              {
+                "user_id": 4,
+                "attended": false
+              }
+            ]
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Generate AI Meeting Summary",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/meetings/1/summary/generate",
+          "request_example": {
+            "transcript": "Tarek presented the API database indexing benchmark. Alex proposed finalizing the Figma UI components by Wednesday. The team decided to adopt MySQL 8.0 with automated migrations. Next meeting is scheduled for Monday."
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Update Meeting Summary Manually",
+          "method": "PUT",
+          "url": "{{base_url}}/api/v1/meetings/1/summary",
+          "request_example": {
+            "summary": "Refined executive summary after PM and Tech Lead review.",
+            "decisions_made": [
+              "Adopt MySQL 8.0 with InnoDB cluster.",
+              "Deploy staging environment on Friday."
+            ]
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Convert Summary Action Items to Kanban Tasks",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/meetings/1/summary/create-tasks",
+          "request_example": {
+            "default_priority": "High",
+            "default_due_date": "2026-10-28"
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "7. File Management",
+      "requests": [
+        {
+          "name": "Upload File to Project",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/files",
+          "request_example": {
+            "form_data_example": [
+              {
+                "key": "file",
+                "type": "file",
+                "value": null
+              },
+              {
+                "key": "project_id",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "key": "name",
+                "type": "text",
+                "value": "Architecture Overview Specification"
+              }
+            ]
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Upload File to Task",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/files",
+          "request_example": {
+            "form_data_example": [
+              {
+                "key": "file",
+                "type": "file",
+                "value": null
+              },
+              {
+                "key": "task_id",
+                "type": "text",
+                "value": "1"
+              }
+            ]
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "8. Real-Time Project Chat",
+      "requests": [
+        {
+          "name": "Send Message (with Mentions & Attachment)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/projects/1/messages",
+          "request_example": {
+            "message": "Hey @Ahmed, please review the latest sprint deliverables.",
+            "parent_id": null,
+            "file_attachment_id": null,
+            "mentions": [
+              1
+            ]
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Send Thread Reply",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/projects/1/messages",
+          "request_example": {
+            "message": "Got it, on it right away!",
+            "parent_id": 1
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Edit Message",
+          "method": "PATCH",
+          "url": "{{base_url}}/api/v1/messages/1",
+          "request_example": {
+            "message": "Hey @Ahmed, please review the latest sprint deliverables (Updated)."
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "10. Dashboard & AI Assistant",
+      "requests": [
+        {
+          "name": "Ask AI Assistant (General Workspace Q&A)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/ai/ask",
+          "request_example": {
+            "query": "Give me an executive summary of our workspace progress and upcoming deadlines."
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Ask AI Assistant (Project-Scoped)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/ai/ask",
+          "request_example": {
+            "query": "What is the sprint status and task completion breakdown for this project?",
+            "project_id": 1
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Ask AI Assistant (Overdue Tasks Audit)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/ai/ask",
+          "request_example": {
+            "query": "Are there any overdue tasks that require immediate attention?"
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "12. User Management (Admin)",
+      "requests": [
+        {
+          "name": "Create User (Admin Only)",
+          "method": "POST",
+          "url": "{{base_url}}/api/v1/users",
+          "request_example": {
+            "name": "Khaled Ibrahim",
+            "email": "khaled@collabspace.ai",
+            "password": "password123",
+            "role": "Team Member",
+            "job_title": "Full Stack Developer",
+            "years_of_experience": 4,
+            "status": "active"
+          },
+          "saved_responses": []
+        },
+        {
+          "name": "Update User (Admin Only)",
+          "method": "PUT",
+          "url": "{{base_url}}/api/v1/users/1",
+          "request_example": {
+            "role": "Project Manager",
+            "status": "active",
+            "job_title": "Staff Solutions Engineer"
+          },
+          "saved_responses": []
+        }
+      ]
+    },
+    {
+      "folder": "13. System Administration & Compliance",
+      "requests": [
+        {
+          "name": "Update AI Settings (Admin Only)",
+          "method": "PUT",
+          "url": "{{base_url}}/api/v1/ai/settings",
+          "request_example": {
+            "settings": [
+              {
+                "key": "ai_provider",
+                "value": "gemini"
+              },
+              {
+                "key": "ai_model",
+                "value": "gemini-1.5-flash"
+              },
+              {
+                "key": "ai_temperature",
+                "value": "0.7"
+              }
+            ]
+          },
+          "saved_responses": []
+        }
+      ]
+    }
+  ]
+}

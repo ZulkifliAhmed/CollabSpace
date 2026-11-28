@@ -1,0 +1,53 @@
+{
+  "folder": "4. Projects",
+  "requests": [
+    {
+      "name": "Create Project",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/projects",
+      "request_example": {
+        "name": "Alpha AI Platform",
+        "description": "Comprehensive AI-powered collaboration and productivity tool.",
+        "start_date": "2026-10-15",
+        "deadline": "2026-12-31",
+        "priority": "Critical",
+        "status": "In Progress",
+        "teams": [
+          1,
+          2
+        ],
+        "members": [
+          {
+            "user_id": 3,
+            "role": "Technical Lead"
+          }
+        ]
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Update Project",
+      "method": "PUT",
+      "url": "{{base_url}}/api/v1/projects/1",
+      "request_example": {
+        "name": "Alpha AI Platform v2",
+        "priority": "High",
+        "status": "In Progress"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Assign Teams to Project",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/projects/1/teams",
+      "request_example": {
+        "team_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "saved_responses": []
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+.page:has(.collabspace-ai-page){padding:38px 4.45% 0;background:#f5f7f9;min-height:calc(100vh - 72px)}
+
+.collabspace-ai-page{height:calc(100vh - 110px);min-height:650px;position:relative;color:#080b10}
+
+.collabspace-ai-page>h1{font-size:32px;line-height:1.25;font-weight:650;letter-spacing:-.7px;margin:0}
+
+.ai-empty-state{position:absolute;left:50%;top:47.5%;transform:translate(-50%,-50%);width:max-content;text-align:center}
+
+.ai-sparkle-icon{width:75px;height:76px;border:2px solid #075cff;border-radius:16px;color:#075cff;display:grid;place-items:center;margin:0 auto 22px}
+
+.ai-empty-state h2{font-size:32px;line-height:1.25;font-weight:650;letter-spacing:-.5px;margin:0 0 14px;color:#080b10}
+
+.ai-empty-state p{font-size:20px;line-height:1.4;font-weight:500;margin:0;color:#111827}
+
+.ai-composer{position:absolute;left:0;right:0;bottom:calc(100vh - 856px);height:151px;background:#fff;border:1px solid #e5e7eb;border-radius:17px;padding:15px 19px;display:flex;flex-direction:column;justify-content:space-between}
+
+.ai-composer textarea{width:100%;height:75px;resize:none;border:0;outline:0;background:transparent;font:16px Inter,Arial,sans-serif;color:#111827;padding:0}
+
+.ai-composer textarea::placeholder{color:#111;opacity:1}
+
+.ai-composer-actions{display:flex;align-items:center;justify-content:space-between}
+
+.ai-attach,.ai-microphone{display:grid;place-items:center;background:transparent;color:#111827;border:0;padding:3px}
+
+.ai-submit-actions{display:flex;align-items:center;gap:16px}
+
+.ai-microphone{width:41px;height:41px;border:1px solid #cbd5e1;border-radius:50%;color:#475569}
+
+@media(max-width:700px){
+.page:has(.collabspace-ai-page){padding:30px 15px 0}
+.collabspace-ai-page{height:calc(100vh - 90px);min-height:560px}
+.collabspace-ai-page>h1{font-size:25px}
+.ai-empty-state{top:46%}
+.ai-sparkle-icon{width:65px;height:65px;margin-bottom:18px}
+.ai-empty-state h2{font-size:26px}
+.ai-empty-state p{font-size:16px}
+.ai-composer{bottom:22px;height:145px;padding:13px;border-radius:15px}
+.ai-composer textarea{font-size:14px}
+.ai-submit-actions{gap:10px}
+}
+
+/* Legacy styles relocated from styles.css */
+.ai-prompt input{border:0;outline:0;flex:1;min-width:0}
+.ai-prompt>button{border:0;background:transparent;color:#8993a4}
+.ai-page{height:calc(100vh - 130px);min-height:550px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.ai-center{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ai-symbol{width:44px;height:44px;border:1px solid #b9cdfb;border-radius:9px;color:#2864ee;display:grid;place-items:center;margin:auto}
+.ai-center h2{font-size:17px;margin:14px 0 5px}
+.ai-center p{font-size:10px;color:#8993a4}
+.suggestions{display:flex;gap:7px;margin-top:25px;white-space:nowrap}
+.suggestions button{border:1px solid #e5e9f0;background:white;color:#667085;border-radius:20px;padding:8px 10px;font-size:9px}
+.ai-prompt{background:white;border:1px solid #e7eaf0;border-radius:8px;padding:10px;display:flex;align-items:center;gap:10px}
+.activity{padding:13px 0;border-bottom:1px solid #f0f2f5;font-size:10px}
+.activity-dot{display:inline-block;width:7px;height:7px;background:#4e82ef;border-radius:50%;margin-right:10px}
+.activity small{float:right;color:#98a2b3}
+@media(max-width:700px){.suggestions{flex-wrap:wrap;justify-content:center;white-space:normal}}
+.ai-submit{height:48px;min-width:112px;border:0;border-radius:25px;background:#075cff;color:#fff;padding:0 17px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px}
+@media(max-width:700px){.ai-submit{height:43px;min-width:100px}}
+.ai-submit:disabled{opacity:.45;cursor:not-allowed}
+
+/* Responsive composer positioning */
+.collabspace-ai-page{height:auto;min-height:calc(100dvh - 150px);display:flex;flex-direction:column;position:relative;padding-bottom:175px}
+.ai-empty-state{top:43%;max-width:100%;width:min(100%,620px);padding:0 12px}
+.ai-composer{bottom:20px}
+@media(max-width:700px){.collabspace-ai-page{min-height:calc(100dvh - 110px);padding-bottom:165px}.ai-empty-state{top:42%;width:100%}.ai-composer{left:0;right:0;bottom:12px;height:145px}}
+@media(max-height:650px){.ai-empty-state{top:38%}.collabspace-ai-page{padding-bottom:160px}}

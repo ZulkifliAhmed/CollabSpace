@@ -1,0 +1,33 @@
+{
+  "folder": "10. Dashboard & AI Assistant",
+  "requests": [
+    {
+      "name": "Ask AI Assistant (General Workspace Q&A)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/ai/ask",
+      "request_example": {
+        "query": "Give me an executive summary of our workspace progress and upcoming deadlines."
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Ask AI Assistant (Project-Scoped)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/ai/ask",
+      "request_example": {
+        "query": "What is the sprint status and task completion breakdown for this project?",
+        "project_id": 1
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Ask AI Assistant (Overdue Tasks Audit)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/ai/ask",
+      "request_example": {
+        "query": "Are there any overdue tasks that require immediate attention?"
+      },
+      "saved_responses": []
+    }
+  ]
+}

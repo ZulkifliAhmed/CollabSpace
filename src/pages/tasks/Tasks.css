@@ -1,0 +1,146 @@
+@media(min-width:701px){
+.page:has(.tasks-reference){padding:39px 4.45% 45px}
+}
+
+.tasks-reference{width:100%;color:#141922}
+
+.tasks-reference-toolbar{height:69px;display:flex;align-items:flex-start;gap:16px}
+
+.tasks-reference-search{height:41px;width:326px;border-radius:22px;background:#e9e9e9;display:flex;align-items:center;gap:9px;padding:0 18px;color:#101820}
+
+.tasks-reference-search input{width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:16px}
+
+.tasks-reference-select{height:44px;width:112px;border:1px solid #262a30;border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;position:relative}
+
+.tasks-reference-select select{appearance:none;border:0;background:transparent;outline:0;font:inherit;font-size:14px;width:100%;color:#333}
+
+.tasks-reference-select svg{pointer-events:none;flex:none}
+
+.tasks-reference-create{margin-left:auto;height:41px;border:0;border-radius:24px;background:#075cff;color:white;padding:0 20px;display:flex;align-items:center;gap:10px;font:inherit;font-size:14px}
+
+.tasks-reference-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+
+.tasks-reference-column{height:696px;border:1px solid #e2e4e7;border-radius:17px;background:#fff;overflow:hidden;padding:0 19px 18px}
+
+.tasks-reference-column>header{height:61px;margin:0 -19px 18px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#f8f9fa;color:#262626}
+
+.tasks-reference-column>header b{font-size:11px;display:flex;align-items:center;gap:6px}
+
+.tasks-reference-column>header b i{width:5px;height:5px;border-radius:50%;background:#8142bd}
+
+.tasks-reference-column.todo>header{background:#f8f9fa}
+
+.tasks-reference-column.progress>header{background:#e5efff}
+
+.tasks-reference-column.review>header{background:#faeaf5}
+
+.tasks-reference-column.completed>header{background:#eaf6e9}
+
+.tasks-reference-add{height:41px;width:100%;border:1px dashed #075cff;border-radius:22px;background:white;color:#075cff;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:14px;margin-bottom:17px}
+
+.tasks-reference-card{background:#f5f7f9;border-radius:17px;padding:16px;margin-bottom:17px;min-height:167px;color:#24282d}
+
+.tasks-reference-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.tasks-reference-card-top b{font-size:11px;font-weight:600}
+
+.tasks-reference-card-top span{font-size:11px;border-radius:20px;padding:5px 8px}
+
+.tasks-reference-card-top .high{background:#fde9e9;color:#ff5454}
+
+.tasks-reference-card-top .medium{background:#fff5d9;color:#df9d00}
+
+.tasks-reference-card-top .low{background:#e7f7e7;color:#27a837}
+
+.tasks-reference-card p{font-size:11px;line-height:1.5;color:#52565b;margin:13px 0 17px}
+
+.tasks-card-progress-label{display:flex;justify-content:space-between;color:#4c5055;font-size:11px;margin:10px 0 5px}
+
+.tasks-reference-progress{height:5px;border-radius:5px;background:#e3e6e9;overflow:hidden;margin-top:-4px}
+
+.tasks-reference-progress i{display:block;height:100%;background:#075cff;border-radius:5px}
+
+.tasks-reference-card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px;color:#40454a;font-size:11px}
+
+.tasks-reference-avatars{display:flex;padding-left:4px}
+
+.tasks-reference-avatars img{width:21px;height:21px;border-radius:50%;border:1px solid white;margin-left:-5px;object-fit:cover}
+
+.tasks-reference-card-bottom>span{display:flex;align-items:center;gap:7px}
+
+.tasks-reviewer{display:flex;align-items:center;gap:7px;font-size:11px;margin:12px 0}
+
+.tasks-reviewer img{width:21px;height:21px;border-radius:50%}
+
+.tasks-reviewer small{margin-left:auto;color:#555}
+
+@media(max-width:1050px){
+.tasks-reference-board{gap:14px}
+.tasks-reference-column{padding-left:12px;padding-right:12px}
+.tasks-reference-column>header{margin-left:-12px;margin-right:-12px}
+}
+
+@media(max-width:700px){
+.page:has(.tasks-reference){padding:25px 16px}
+.tasks-reference-toolbar{height:auto;flex-wrap:wrap;margin-bottom:18px}
+.tasks-reference-search{width:100%}
+.tasks-reference-select{width:calc(50% - 8px)}
+.tasks-reference-create{margin-left:0}
+.tasks-reference-board{grid-template-columns:1fr;gap:14px}
+.tasks-reference-column{height:auto;min-height:300px}
+}
+
+.tasks-reference-card-bottom button{border:0;background:transparent;color:#075bfa;cursor:pointer;font:inherit;margin-left:8px;font-weight:600}
+
+.tasks-reference-card-bottom button:hover{opacity:.7}
+
+.tasks-reference-card-bottom button:disabled{opacity:.4}
+
+/* Legacy styles relocated from styles.css */
+.filters{display:flex;gap:9px;margin-bottom:16px}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;align-items:start}
+.kanban-col{padding:12px;background:#fbfcfd}
+.kanban-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.kanban-head b{font-size:11px;flex:1}
+.kanban-head b i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:#4f83f5}
+.kanban-head b i.purple{background:#a47ad8}
+.kanban-head span{font-size:9px;color:#98a2b3}
+.kanban-task{background:white;border:1px solid #edf0f4;border-radius:7px;padding:12px;margin-bottom:9px}
+.task-card-top{display:flex;justify-content:space-between;align-items:center}
+.task-card-bottom{display:flex;justify-content:space-between;align-items:center}
+.kanban-task>b{display:block;font-size:10px;margin:12px 0 6px}
+.tiny{font-size:9px}
+.task-card-bottom{margin:12px 0}
+.kanban-task>small{display:flex;gap:5px;align-items:center}
+@media(max-width:1050px){.kanban{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.kanban{grid-template-columns:1fr}}
+
+/* In-app forms and confirmation dialogs */
+.workspace-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.48);display:flex;align-items:center;justify-content:center;padding:20px}
+.workspace-modal{width:min(100%,480px);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 22px 70px rgba(15,23,42,.22);padding:24px;color:#101827}
+.workspace-modal>header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.workspace-modal>header h2{font-size:20px;line-height:1.3;font-weight:650;margin:0 0 6px;color:#101827}
+.workspace-modal>header p{font-size:13px;line-height:1.5;color:#667085;margin:0}
+.workspace-modal-close{width:32px;height:32px;border:0;border-radius:8px;background:#f3f5f8;color:#667085;font-size:23px;line-height:1;cursor:pointer;flex:none}
+.workspace-modal form{display:grid;gap:15px}
+.workspace-modal form>label,.workspace-modal-grid>label{display:grid;gap:7px;font-size:13px;font-weight:600;color:#344054}
+.workspace-modal input,.workspace-modal select,.workspace-modal textarea{width:100%;min-height:42px;border:1px solid #d9dee7;border-radius:8px;padding:10px 12px;background:#fff;color:#101827;font:inherit;font-size:13px;outline:none}
+.workspace-modal textarea{resize:vertical;min-height:82px}
+.workspace-modal input:focus,.workspace-modal select:focus,.workspace-modal textarea:focus{border-color:#075cff;box-shadow:0 0 0 3px rgba(7,92,255,.1)}
+.workspace-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.workspace-modal footer{display:flex;justify-content:flex-end;gap:9px;margin-top:8px}
+.workspace-btn-primary,.workspace-btn-secondary,.workspace-btn-danger{min-height:39px;padding:0 16px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.workspace-btn-primary{border:1px solid #075cff;background:#075cff;color:#fff}
+.workspace-btn-secondary{border:1px solid #d9dee7;background:#fff;color:#344054}
+.workspace-btn-danger{border:1px solid #dc3545;background:#dc3545;color:#fff}
+.workspace-form-error{margin:0;color:#dc3545;font-size:12px}
+.workspace-confirm-modal{width:min(100%,420px)}
+@media(max-width:520px){.workspace-modal{padding:19px}.workspace-modal-grid{grid-template-columns:1fr}.workspace-modal footer{flex-wrap:wrap}.workspace-modal footer button{flex:1}}
+
+/* Task board responsive improvements */
+.tasks-reference,.tasks-reference-toolbar,.tasks-reference-board{min-width:0}
+.tasks-reference-card{overflow-wrap:anywhere}
+.tasks-reference-card-bottom{flex-wrap:wrap;gap:8px}
+@media(max-width:1100px){.tasks-reference-board{grid-template-columns:repeat(2,minmax(0,1fr))}.tasks-reference-column{height:auto;min-height:360px}.tasks-reference-toolbar{flex-wrap:wrap;height:auto;margin-bottom:16px}.tasks-reference-search{flex:1;min-width:220px;width:auto}.tasks-reference-create{margin-left:0}.kanban{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.tasks-reference-board{grid-template-columns:1fr}.tasks-reference-column{min-height:0;max-height:none;padding-bottom:10px}.tasks-reference-toolbar{gap:10px}.tasks-reference-search{min-width:100%;width:100%}.tasks-reference-select{flex:1;min-width:0}.tasks-reference-create{width:100%;justify-content:center}.tasks-reference-card{padding:13px}.tasks-reference-card-top{flex-wrap:wrap}.tasks-reference-card-bottom{margin-top:12px}.kanban{grid-template-columns:1fr}}
+@media(max-width:420px){.tasks-reference-card-top b{font-size:10px}.tasks-reference-card-top span{font-size:10px}.workspace-modal-backdrop{padding:10px}.workspace-modal{max-height:calc(100dvh - 20px)}}

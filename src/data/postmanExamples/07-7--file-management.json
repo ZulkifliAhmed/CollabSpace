@@ -1,0 +1,50 @@
+{
+  "folder": "7. File Management",
+  "requests": [
+    {
+      "name": "Upload File to Project",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/files",
+      "request_example": {
+        "form_data_example": [
+          {
+            "key": "file",
+            "type": "file",
+            "value": null
+          },
+          {
+            "key": "project_id",
+            "type": "text",
+            "value": "1"
+          },
+          {
+            "key": "name",
+            "type": "text",
+            "value": "Architecture Overview Specification"
+          }
+        ]
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Upload File to Task",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/files",
+      "request_example": {
+        "form_data_example": [
+          {
+            "key": "file",
+            "type": "file",
+            "value": null
+          },
+          {
+            "key": "task_id",
+            "type": "text",
+            "value": "1"
+          }
+        ]
+      },
+      "saved_responses": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "folder": "6. Meetings & AI Summaries",
+  "requests": [
+    {
+      "name": "Schedule Meeting",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/meetings",
+      "request_example": {
+        "title": "Sprint 3 Review & AI Architecture",
+        "description": "Review deliverable velocity, WebSocket integration, and database indexing benchmarks.",
+        "meeting_date": "2026-10-22",
+        "start_time": "14:00:00",
+        "end_time": "15:30:00",
+        "meeting_link": "https://meet.google.com/xyz-collab-ai",
+        "project_id": 1,
+        "participants": [
+          2,
+          3,
+          4
+        ]
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Update Meeting / Reschedule",
+      "method": "PUT",
+      "url": "{{base_url}}/api/v1/meetings/1",
+      "request_example": {
+        "title": "Sprint 3 Review (Rescheduled)",
+        "meeting_date": "2026-10-23",
+        "start_time": "15:00:00",
+        "end_time": "16:30:00",
+        "meeting_link": "https://meet.google.com/xyz-collab-new"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Mark Attendance",
+      "method": "PATCH",
+      "url": "{{base_url}}/api/v1/meetings/1/attendance",
+      "request_example": {
+        "attendance": [
+          {
+            "user_id": 2,
+            "attended": true
+          },
+          {
+            "user_id": 3,
+            "attended": true
+          },
+          {
+            "user_id": 4,
+            "attended": false
+          }
+        ]
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Generate AI Meeting Summary",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/meetings/1/summary/generate",
+      "request_example": {
+        "transcript": "Tarek presented the API database indexing benchmark. Alex proposed finalizing the Figma UI components by Wednesday. The team decided to adopt MySQL 8.0 with automated migrations. Next meeting is scheduled for Monday."
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Update Meeting Summary Manually",
+      "method": "PUT",
+      "url": "{{base_url}}/api/v1/meetings/1/summary",
+      "request_example": {
+        "summary": "Refined executive summary after PM and Tech Lead review.",
+        "decisions_made": [
+          "Adopt MySQL 8.0 with InnoDB cluster.",
+          "Deploy staging environment on Friday."
+        ]
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Convert Summary Action Items to Kanban Tasks",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/meetings/1/summary/create-tasks",
+      "request_example": {
+        "default_priority": "High",
+        "default_due_date": "2026-10-28"
+      },
+      "saved_responses": []
+    }
+  ]
+}

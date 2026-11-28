@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{font-family:Inter,Arial,sans-serif;color:#202938;background:#f5f7f9;font-synthesis:none;text-rendering:optimizeLegibility;font-weight:400;font-size:13px}
+*{box-sizing:border-box}
+body{margin:0}
+button{font:inherit}
+input{font:inherit}
+select{font:inherit}
+button{cursor:pointer}
+select{border:1px solid #e8ebf0;border-radius:5px;padding:7px 9px;background:white;color:#667085;font-size:10px}
+.grow{flex:1;min-width:0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:10px;color:#667085}
+th{font-size:9px;color:#98a2b3;font-weight:500;background:#fbfcfd}
+td{padding:13px 10px;border-bottom:1px solid #f0f2f5}
+th{padding:13px 10px;border-bottom:1px solid #f0f2f5}
+td{white-space:nowrap}
+@media(max-width:700px){table{min-width:700px}}
+/* Dashboard: faithful layout based on the supplied Dashboard.png reference */
+/* All Projects page — recreated from All Projects.png */
+/* Alpha project detail — matched to Alpha.png */
+/* Collabspace AI page — matched to the supplied reference */
+/* Chats page — reference-matched layout */
+/* Meetings page — screenshot-matched weekly calendar */
+/* Reference-matched global navigation */
+/* Reports page — aligned to the supplied Reports reference */
+/* Task board from Tasks Page reference */
+/* Alpha project Tasks, Teams and Files subpages */
+/* Join Meeting reference layout */
+/* Profile pages reconstructed from the supplied references */
+/* Interactive controls */
+/* Authentication session action */
+
+/* Project-wide responsive safeguards */
+html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
+body,#root{width:100%;min-width:0;min-height:100%}
+img,svg,video,canvas{max-width:100%}
+input,textarea,select,button{max-width:100%}
+.page{width:100%;min-width:0}
+.page-title{gap:16px;flex-wrap:wrap}
+.page-title>div{min-width:0}
+@media(max-width:900px){.page{padding-left:20px!important;padding-right:20px!important}}
+@media(max-width:600px){.page{padding-left:14px!important;padding-right:14px!important}.page-title{margin-bottom:18px}.page-title h1{font-size:clamp(18px,6vw,24px)}}

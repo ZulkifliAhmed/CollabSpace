@@ -1,0 +1,31 @@
+{
+  "folder": "12. User Management (Admin)",
+  "requests": [
+    {
+      "name": "Create User (Admin Only)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/users",
+      "request_example": {
+        "name": "Khaled Ibrahim",
+        "email": "khaled@collabspace.ai",
+        "password": "password123",
+        "role": "Team Member",
+        "job_title": "Full Stack Developer",
+        "years_of_experience": 4,
+        "status": "active"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Update User (Admin Only)",
+      "method": "PUT",
+      "url": "{{base_url}}/api/v1/users/1",
+      "request_example": {
+        "role": "Project Manager",
+        "status": "active",
+        "job_title": "Staff Solutions Engineer"
+      },
+      "saved_responses": []
+    }
+  ]
+}

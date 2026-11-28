@@ -1,0 +1,53 @@
+{
+  "folder": "2. Profile",
+  "requests": [
+    {
+      "name": "Update Profile with Avatar (form-data)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/profile",
+      "request_example": {
+        "form_data_example": [
+          {
+            "description": "jpg/jpeg/png/webp, max 2 MB",
+            "key": "avatar",
+            "type": "file",
+            "value": null
+          },
+          {
+            "key": "job_title",
+            "type": "text",
+            "value": "Lead Solutions Architect"
+          },
+          {
+            "key": "years_of_experience",
+            "type": "text",
+            "value": "6"
+          },
+          {
+            "key": "phone",
+            "type": "text",
+            "value": "+201099887766"
+          },
+          {
+            "key": "name",
+            "type": "text",
+            "value": "Tarek Mansour",
+            "disabled": true
+          }
+        ]
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Change Password",
+      "method": "PUT",
+      "url": "{{base_url}}/api/v1/auth/password",
+      "request_example": {
+        "current_password": "password123",
+        "password": "newpassword123",
+        "password_confirmation": "newpassword123"
+      },
+      "saved_responses": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "folder": "13. System Administration & Compliance",
+  "requests": [
+    {
+      "name": "Update AI Settings (Admin Only)",
+      "method": "PUT",
+      "url": "{{base_url}}/api/v1/ai/settings",
+      "request_example": {
+        "settings": [
+          {
+            "key": "ai_provider",
+            "value": "gemini"
+          },
+          {
+            "key": "ai_model",
+            "value": "gemini-1.5-flash"
+          },
+          {
+            "key": "ai_temperature",
+            "value": "0.7"
+          }
+        ]
+      },
+      "saved_responses": []
+    }
+  ]
+}

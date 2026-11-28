@@ -1,0 +1,41 @@
+/* Component CSS extracted for reference; original global stylesheet remains to preserve cascade. */
+.stat {
+padding:14px 16px
+}
+.stat-top,.stat-bottom {
+display:flex;align-items:center;justify-content:space-between
+}
+.stat-top {
+color:#7c8798;font-size:10px
+}
+.stat-icon {
+width:30px;height:30px;border-radius:8px;background:#edf3ff;color:#2864ee;display:grid;place-items:center
+}
+.stat-icon svg {
+width:16px
+}
+.stat-icon.purple {
+background:#f4edff;color:#9a64d9
+}
+.stat-icon.green {
+background:#e9f8f0;color:#2ca66b
+}
+.stat-bottom {
+justify-content:flex-start;gap:12px;margin-top:9px
+}
+
+/* Legacy styles relocated from styles.css */
+.stats{display:grid;gap:13px;margin-bottom:17px}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.stat{padding:14px 16px}
+.stat-top{display:flex;align-items:center;justify-content:space-between}
+.stat-bottom{display:flex;align-items:center;justify-content:space-between}
+.stat-top{color:#7c8798;font-size:10px}
+.stat-icon{width:30px;height:30px;border-radius:8px;background:#edf3ff;color:#2864ee;display:grid;place-items:center}
+.stat-icon svg{width:16px}
+.stat-icon.purple{background:#f4edff;color:#9a64d9}
+.stat-bottom{justify-content:flex-start;gap:12px;margin-top:9px}
+.stat-bottom strong{font-size:22px;letter-spacing:-.6px}
+.stat-bottom small{font-size:9px;color:#24a36a}
+@media(max-width:700px){.stats.four{grid-template-columns:repeat(2,1fr)}.stats.three{grid-template-columns:repeat(2,1fr)}}

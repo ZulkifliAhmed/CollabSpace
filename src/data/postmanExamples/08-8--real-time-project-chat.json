@@ -1,0 +1,38 @@
+{
+  "folder": "8. Real-Time Project Chat",
+  "requests": [
+    {
+      "name": "Send Message (with Mentions & Attachment)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/projects/1/messages",
+      "request_example": {
+        "message": "Hey @Ahmed, please review the latest sprint deliverables.",
+        "parent_id": null,
+        "file_attachment_id": null,
+        "mentions": [
+          1
+        ]
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Send Thread Reply",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/projects/1/messages",
+      "request_example": {
+        "message": "Got it, on it right away!",
+        "parent_id": 1
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Edit Message",
+      "method": "PATCH",
+      "url": "{{base_url}}/api/v1/messages/1",
+      "request_example": {
+        "message": "Hey @Ahmed, please review the latest sprint deliverables (Updated)."
+      },
+      "saved_responses": []
+    }
+  ]
+}

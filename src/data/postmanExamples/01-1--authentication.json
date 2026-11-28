@@ -1,0 +1,151 @@
+{
+  "folder": "1. Authentication",
+  "requests": [
+    {
+      "name": "Register",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/register",
+      "request_example": {
+        "name": "Ahmed Hassan",
+        "email": "ahmed@example.com",
+        "password": "password123",
+        "password_confirmation": "password123"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Login (Admin)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/login",
+      "request_example": {
+        "email": "admin@collabspace.ai",
+        "password": "password123",
+        "remember": true
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Login (Project Manager)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/login",
+      "request_example": {
+        "email": "pm@collabspace.ai",
+        "password": "password123"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Login (Team Member)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/login",
+      "request_example": {
+        "email": "abanoubtalaat555@gmail.com",
+        "password": "NewPassword123"
+      },
+      "saved_responses": []
+    },
+    {
+      "name": "Forgot Password",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/forgot-password",
+      "request_example": {
+        "email": "abanoubtalaat555@gmail.com"
+      },
+      "saved_responses": [
+        {
+          "name": "200 - Code sent (same response for unknown emails)",
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "success": true,
+            "message": "If an account exists for this email, a password reset code has been sent.",
+            "data": {
+              "expires_in_minutes": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify Reset OTP",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/verify-reset-otp",
+      "request_example": {
+        "email": "abanoubtalaat555@gmail.com",
+        "otp": "1234"
+      },
+      "saved_responses": [
+        {
+          "name": "200 - Valid code",
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "success": true,
+            "message": "The code is valid.",
+            "data": null
+          }
+        },
+        {
+          "name": "422 - Invalid / expired code",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "body": {
+            "success": false,
+            "message": "The code is invalid or has expired. Please request a new one.",
+            "errors": {
+              "otp": [
+                "The code is invalid or has expired. Please request a new one."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reset Password",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/reset-password",
+      "request_example": {
+        "email": "abanoubtalaat555@gmail.com",
+        "otp": "1234",
+        "password": "NewPassword123",
+        "password_confirmation": "NewPassword123"
+      },
+      "saved_responses": [
+        {
+          "name": "200 - Password changed",
+          "status": "OK",
+          "code": 200,
+          "body": {
+            "success": true,
+            "message": "Password has been reset successfully. Please log in with your new password.",
+            "data": null
+          }
+        },
+        {
+          "name": "422 - Invalid / expired code",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "body": {
+            "success": false,
+            "message": "The code is invalid or has expired. Please request a new one.",
+            "errors": {
+              "otp": [
+                "The code is invalid or has expired. Please request a new one."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Social Auth Callback (Google Mock/Token)",
+      "method": "POST",
+      "url": "{{base_url}}/api/v1/auth/social/google/callback",
+      "request_example": {
+        "token": "sample_google_access_token_here"
+      },
+      "saved_responses": []
+    }
+  ]
+}
